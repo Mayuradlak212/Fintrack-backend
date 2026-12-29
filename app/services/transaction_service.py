@@ -78,7 +78,7 @@ class TransactionService:
         if date_to:
             try:
                 # Include the full end day by going to end-of-day
-                dt_to = datetime.fromisoformat(date_to).replace(hour=23, minute=59, second=59)
+                dt_to = datetime.fromisoformat(date_to).replace(hour=23, minute=59, second=59, microsecond=999999)
                 query = query.filter(Transaction.date <= dt_to)
             except ValueError:
                 pass  # ignore malformed date
@@ -153,7 +153,7 @@ class TransactionService:
                 pass
         if date_to:
             try:
-                dt_to = datetime.fromisoformat(date_to).replace(hour=23, minute=59, second=59)
+                dt_to = datetime.fromisoformat(date_to).replace(hour=23, minute=59, second=59, microsecond=999999)
                 query = query.filter(Transaction.date <= dt_to)
             except ValueError:
                 pass
