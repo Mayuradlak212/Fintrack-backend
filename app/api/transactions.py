@@ -42,7 +42,7 @@ def list_transactions():
         date_from=date_from,
         date_to=date_to,
     )
-    return jsonify(result.model_dump()), 200
+    return jsonify(result.model_dump(mode="json")), 200
 
 
 @transactions_bp.post("")
@@ -64,7 +64,7 @@ def create_transaction():
         if user and user.email:
             EmailService.send_large_transaction_alert(user, tx)
 
-    return jsonify(TransactionResponse.model_validate(tx).model_dump()), 201
+    return jsonify(TransactionResponse.model_validate(tx).model_dump(mode="json")), 201
 
 
 @transactions_bp.get("/<string:tx_id>")
@@ -76,7 +76,7 @@ def get_transaction(tx_id: str):
     tx = TransactionService.get(user_id, tx_id)
     if not tx:
         return jsonify({"error": "Transaction not found"}), 404
-    return jsonify(TransactionResponse.model_validate(tx).model_dump()), 200
+    return jsonify(TransactionResponse.model_validate(tx).model_dump(mode="json")), 200
 
 
 @transactions_bp.patch("/<string:tx_id>")
@@ -96,7 +96,7 @@ def update_transaction(tx_id: str):
     except LookupError as e:
         return jsonify({"error": str(e)}), 404
 
-    return jsonify(TransactionResponse.model_validate(tx).model_dump()), 200
+    return jsonify(TransactionResponse.model_validate(tx).model_dump(mode="json")), 200
 
 
 @transactions_bp.delete("/<string:tx_id>")
